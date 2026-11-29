@@ -1,9 +1,9 @@
 # cli
 
-[![version](https://img.shields.io/github/v/release/flowscripter/cli?sort=semver)](https://github.com/flowscripter/cli/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/cli/release-bun-executable.yml)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml)
-[![coverage](https://codecov.io/gh/flowscripter/cli/graph/badge.svg?token=dxU2NQB2DM)](https://codecov.io/gh/flowscripter/cli)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/cli)](https://github.com/flowscripter/cli/blob/main/LICENSE)
+[![version](https://raw.githubusercontent.com/flowscripter/cli/badges/version.svg)](https://github.com/flowscripter/cli/releases)
+[![build](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/cli/badges/coverage.svg)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
+[![license](https://raw.githubusercontent.com/flowscripter/cli/badges/license.svg)](https://github.com/flowscripter/cli/blob/main/LICENSE)
 
 > Flowscripter command line interface
 
