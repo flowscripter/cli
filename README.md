@@ -7,7 +7,7 @@
 
 > Flowscripter command line interface
 
-> Work in progress.
+Work in progress.
 
 ## Binary Executable Usage
 
