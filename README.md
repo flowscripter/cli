@@ -1,8 +1,8 @@
 # cli
 
 [![version](https://raw.githubusercontent.com/flowscripter/cli/badges/version.svg)](https://github.com/flowscripter/cli/releases)
-[![build](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml)
-[![coverage](https://raw.githubusercontent.com/flowscripter/cli/badges/coverage.svg)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
+[![build](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain+is%3Asuccess)
+[![coverage](https://raw.githubusercontent.com/flowscripter/cli/badges/coverage.svg)](https://github.com/flowscripter/cli/blob/badges/coverage.md)
 [![license](https://raw.githubusercontent.com/flowscripter/cli/badges/license.svg)](https://github.com/flowscripter/cli/blob/main/LICENSE)
 
 > Flowscripter command line interface
