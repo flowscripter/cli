@@ -19,7 +19,10 @@
   "publishConfig": {
     "access": "public"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@flowscripter/dynamic-cli-framework": "^12.3.4",
+    "yaml": "^2.9.1"
+  },
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "oxfmt": "0.82.0",

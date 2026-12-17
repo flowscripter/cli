@@ -40,6 +40,26 @@ You can download and extract the binary zip files from the
 [releases](https://github.com/flowscripter/cli/releases)
 page.
 
+## Configuration
+
+The configuration file is YAML and is named `.flowscripter.yaml` in your home
+directory (`$HOME`, or `%USERPROFILE%` on Windows if `HOME` isn't set). Use
+`--config <path>` to read a different file.
+
+Only YAML is read. A `.flowscripter.json` or `.flowscripter.toml` file is
+ignored.
+
+Default values for options are set under `defaults`:
+
+```yaml
+# Only show errors
+defaults:
+  log-level: ERROR
+```
+
+The `config:get`, `config:set` and `config:unset` commands list and change these
+defaults. Comments in the file are kept when a command changes it.
+
 ## Development
 
 Install dependencies:
@@ -65,6 +85,9 @@ Format:
 Lint:
 
 `bunx oxlint index.ts src/ tests/`
+
+Run the functional tests against a compiled binary: see
+[functional_tests](functional_tests/README.md).
 
 ## Documentation
 
