@@ -1,3 +1,5 @@
+import os
+
 from pexpect.popen_spawn import PopenSpawn
 from pexpect import EOF
 import logging
@@ -6,15 +8,17 @@ log = logging.getLogger("pexpect_wrapper")
 
 class PExpectWrapper:
 
-    def __init__(self, executable):
+    def __init__(self, executable, home):
         self.executable = executable
+        self.home = home
         self.child = None
         self.output = None
 
-    def start(self):
+    def start(self, args=()):
         assert self.child is None
 
-        self.child = PopenSpawn(self.executable, encoding='utf-8')
+        self.child = PopenSpawn([self.executable, *args], encoding='utf-8',
+                                env={**os.environ, 'HOME': self.home})
 
     def expect(self, message):
         assert self.child is not None
@@ -29,6 +33,11 @@ class PExpectWrapper:
 
         assert found != '', 'expected {} in output'.format(message)
 
+    def expect_absent(self, message):
+        assert self.output is not None
+
+        assert not any(message in line for line in self.output), \
+            'unexpected {} in output'.format(message)
 
     def expect_eof(self):
         assert self.child is not None

@@ -176,5 +176,6 @@ dist
 docs/
 cli
 /.releaserc
-functional_tests/features/support/__pycache__/pexpect_wrapper.cpython-311.pyc
-.claude
+functional_tests/features/support/__pycache__
+.claude/*
+!.claude/CLAUDE.md
