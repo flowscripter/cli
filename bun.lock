@@ -5,7 +5,7 @@
     "": {
       "name": "@flowscripter/cli",
       "dependencies": {
-        "@flowscripter/dynamic-cli-framework": "^12.3.4",
+        "@flowscripter/dynamic-cli-framework": "^12.4.0",
         "yaml": "^2.9.1",
       },
       "devDependencies": {
@@ -19,9 +19,9 @@
     },
   },
   "packages": {
-    "@flowscripter/dynamic-cli-framework": ["@flowscripter/dynamic-cli-framework@12.3.4", "", { "dependencies": { "@flowscripter/dynamic-cli-framework-api": "^5.2.1", "@flowscripter/dynamic-plugin-framework": "^2.3.13", "emphasize": "^7.0.0", "fastest-levenshtein": "^1.0.16", "figlet": "^1.13.0", "highlight.js": "^11.12.0", "prettier": "^3.10.3", "semver": "^7.8.6", "supports-color": "^11.0.0", "supports-terminal-graphics": "^0.1.0" }, "peerDependencies": { "@decimalturn/toml-patch": "^3.3.1", "typescript": "^7.0.2", "yaml": "^2.9.1" }, "optionalPeers": ["@decimalturn/toml-patch", "yaml"] }, "sha512-0YCrLMdnwIEykopVjlrDZaftPgg5HIH+wv5UdK9Nnqzf2yAI3XXYglvuF9JqoOWn34LcRWOqHimbH3iDlpixHw=="],
+    "@flowscripter/dynamic-cli-framework": ["@flowscripter/dynamic-cli-framework@12.4.0", "", { "dependencies": { "@flowscripter/dynamic-cli-framework-api": "^5.2.2", "@flowscripter/dynamic-plugin-framework": "^2.4.0", "emphasize": "^7.0.0", "fastest-levenshtein": "^1.0.16", "figlet": "^1.13.0", "highlight.js": "^11.13.0", "prettier": "^3.10.3", "semver": "^7.8.6", "supports-color": "^11.0.0", "supports-terminal-graphics": "^0.1.0" }, "peerDependencies": { "@decimalturn/toml-patch": "^3.3.1", "typescript": "^7.0.2", "yaml": "^2.9.1" }, "optionalPeers": ["@decimalturn/toml-patch", "yaml"] }, "sha512-o9jJjix9borFjaypoDq8EZv4K6tFwaz3fufktpgqtlTRxeRHv4eg/1KcfPElyjcbKyk2j3CavCHTfj9nEesbxg=="],
 
-    "@flowscripter/dynamic-cli-framework-api": ["@flowscripter/dynamic-cli-framework-api@5.2.2", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-w/A2En+XVvr1TnNeZYI/Eu3P/zYaggi8jzsTuEqDQXx8o0di0K8hz8N9V8FgdcbLRxojPrDsV2jCb1HhlmBCRA=="],
+    "@flowscripter/dynamic-cli-framework-api": ["@flowscripter/dynamic-cli-framework-api@5.2.3", "", { "peerDependencies": { "highlight.js": "^11.12.0", "prettier": "^3.10.3", "typescript": "^7.0.2" }, "optionalPeers": ["highlight.js", "prettier"] }, "sha512-i5xVSZZ3m80lLB983C6XgXF9nff4nUlSsZeX4seZ40btDuL4pGSuDw9tmtqYb6tLMldUx3f8B2y0JJwJRb8q2w=="],
 
     "@flowscripter/dynamic-plugin-framework": ["@flowscripter/dynamic-plugin-framework@2.4.0", "", { "dependencies": { "semver": "^7.8.6" }, "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-pPkStU12hPBHNOxGmlcW+sKYZPTXNwFCv5Qxe9afMS1xujHoDjw2Dd8ytrwFAB74hoC+whoIlyEufDGjXTdRCQ=="],
 
