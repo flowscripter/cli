@@ -1,3 +1,4 @@
+import json
 import os
 
 from behave import given, when, then
@@ -34,3 +35,11 @@ def step_impl(context, message):
 @then('the executable should not have output "{message}"')
 def step_impl(context, message):
     context.pexpect_wrapper.expect_absent(message)
+
+
+@then('the executable should have output the package version')
+def step_impl(context):
+    package_json = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'package.json')
+    with open(package_json, encoding='utf-8') as file:
+        version = json.load(file)['version']
+    context.pexpect_wrapper.expect(version)

@@ -60,6 +60,10 @@ defaults:
 The `config:get`, `config:set` and `config:unset` commands list and change these
 defaults. Comments in the file are kept when a command changes it.
 
+Commands also store their own values in the file, under `key-values`. Leave
+this section to the commands that write it. `config:dump` prints the whole
+configuration, including these values.
+
 ## Development
 
 Install dependencies:
