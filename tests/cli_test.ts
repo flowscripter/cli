@@ -4,8 +4,9 @@ import path from "node:path";
 import process from "node:process";
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { cli } from "../src/cli.ts";
+import packageJson from "../package.json";
 
-describe("CLI config file", () => {
+describe("CLI", () => {
   const originalArgv = process.argv;
   const originalHome = process.env["HOME"];
   let home: string;
@@ -42,10 +43,39 @@ describe("CLI config file", () => {
     return exitCode;
   }
 
+  async function runWithOutput(...args: string[]): Promise<[number | undefined, string]> {
+    let output = "";
+    const write = spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output += typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk);
+      return true;
+    });
+    try {
+      return [await run(...args), output];
+    } finally {
+      write.mockRestore();
+    }
+  }
+
+  test("--version prints the package version", async () => {
+    const [exitCode, output] = await runWithOutput("--version");
+
+    expect(exitCode).toBe(0);
+    expect(output).toContain(packageJson.version);
+  });
+
+  test("config:dump shows the key-value store", async () => {
+    const [exitCode, output] = await runWithOutput("config:dump");
+
+    expect(exitCode).toBe(0);
+    expect(output).toContain("key-values:");
+  });
+
   test("is written as YAML to ~/.flowscripter.yaml", async () => {
     expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
 
-    expect(readFileSync(yamlFile, "utf-8")).toBe("defaults:\n  log-level: ERROR\n");
+    expect(readFileSync(yamlFile, "utf-8")).toBe(
+      "defaults:\n  log-level: ERROR\nkey-values:\n  commands: {}\n  services: {}\n",
+    );
   });
 
   test("keeps existing YAML values and comments when updated", async () => {
@@ -54,7 +84,8 @@ describe("CLI config file", () => {
     expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
 
     expect(readFileSync(yamlFile, "utf-8")).toBe(
-      "# my settings\ndefaults:\n  theme: dark # easier to read\n  log-level: ERROR\n",
+      "# my settings\ndefaults:\n  theme: dark # easier to read\n  log-level: ERROR\n" +
+        "key-values:\n  commands: {}\n  services: {}\n",
     );
   });
 
