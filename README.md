@@ -64,6 +64,56 @@ Commands also store their own values in the file, under `key-values`. Leave
 this section to the commands that write it. `config:dump` prints the whole
 configuration, including these values.
 
+## Runtime Service
+
+The cli provides one [runtime](https://github.com/flowscripter/runtime) for the
+process as a service with the ID `@flowscripter/cli/runtime-service`
+(`RUNTIME_SERVICE_ID`). A command gets it from its context:
+
+```typescript
+import type { Context, SubCommand } from "@flowscripter/dynamic-cli-framework";
+import type { Runtime } from "@flowscripter/runtime";
+
+const RUNTIME_SERVICE_ID = "@flowscripter/cli/runtime-service";
+
+const command: SubCommand = {
+  name: "example",
+  description: "Use the runtime",
+  options: [],
+  positionals: [],
+  execute: async (context: Context) => {
+    const runtime = context.getServiceById(RUNTIME_SERVICE_ID) as Runtime;
+    runtime.output.write({ result: 42 });
+  },
+};
+```
+
+Commands must use this runtime and not call `createRuntime` themselves.
+
+Runtime log messages are printed to stderr with the cli's own messages, and
+runtime output is printed to stdout: a string as is, any other value as JSON
+indented by two spaces. The cli log level (`--log-level`, or `log-level` under
+`defaults`) is also the runtime log level.
+
+The runtime config is stored in the configuration file under
+`key-values.services."@flowscripter/cli/runtime-service".config`. Per-component
+config goes under `components`, keyed by component handle:
+
+```yaml
+key-values:
+  services:
+    "@flowscripter/cli/runtime-service":
+      config:
+        components:
+          my-datastore:
+            path: /data
+```
+
+A `logLevel` in this config is ignored with a warning: use `--log-level`
+instead. Unknown keys get a warning. If the config is invalid, the cli prints
+`Invalid runtime config:` with the invalid value and exits with a non-zero
+code. When the cli exits, the runtime disposes its registered components.
+
 ## Development
 
 Install dependencies:
