@@ -21,6 +21,8 @@
   },
   "dependencies": {
     "@flowscripter/dynamic-cli-framework": "^12.6.1",
+    "@flowscripter/plugin-api": "^2.2.2",
+    "@flowscripter/runtime": "^1.4.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
