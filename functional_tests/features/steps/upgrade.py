@@ -61,6 +61,28 @@ def step_impl(context, line):
     assert expected in lines, 'expected line {} in stdout:\n{}'.format(expected, context.result.stdout)
 
 
+@given('the environment variable "{name}" is "{value}"')
+def step_impl(context, name, value):
+    context.extra_env = {**getattr(context, 'extra_env', {}), name: value}
+
+
+@then('stdout should contain a "{label}" line hyperlinked to "{url}"')
+def step_impl(context, label, url):
+    url = substitute(context, url)
+    expected = '{}\x1b]8;;{}\x07{}\x1b]8;;\x07'.format(label, url, url)
+    lines = context.result.stdout.splitlines()
+    assert expected in lines, 'expected line {!r} in stdout:\n{!r}'.format(expected, context.result.stdout)
+
+
+@then('each link line follows a blank line')
+def step_impl(context):
+    lines = context.result.stdout.splitlines()
+    for prefix in ("What's new: ", 'Commit log: ', 'Report a bug: '):
+        index = next(i for i, line in enumerate(lines) if line.startswith(prefix))
+        assert index > 0 and lines[index - 1] == '', \
+            'expected a blank line before {!r} in stdout:\n{}'.format(prefix, context.result.stdout)
+
+
 @then('stdout should contain the upgraded line')
 def step_impl(context):
     expected = substitute(context, 'flowscripter upgraded (<old> -> <new>)')

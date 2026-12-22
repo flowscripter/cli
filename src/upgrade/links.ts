@@ -19,13 +19,28 @@ function tag(version: string): string {
 }
 
 /**
- * The lines printed after a successful upgrade: links to the new version's release notes, the
- * commit log between the old and new versions, and the bug report form.
+ * Wraps `text` in a hyperlink to `url`, such as the printer service's `hyperlink`.
  */
-export function upgradeMessageLines(oldVersion: string, newVersion: string): ReadonlyArray<string> {
+export type Hyperlink = (text: string, url: string) => string;
+
+/**
+ * The lines printed after a successful upgrade: links to the new version's release notes, the
+ * commit log between the old and new versions, and the bug report form, each after a blank line.
+ * Each URL is shown as itself and passed through `hyperlink`, which by default leaves it as plain
+ * text.
+ */
+export function upgradeMessageLines(
+  oldVersion: string,
+  newVersion: string,
+  hyperlink: Hyperlink = (text) => text,
+): ReadonlyArray<string> {
+  const link = (url: string): string => hyperlink(url, url);
   return [
-    `What's new: ${repositoryUrl}/releases/tag/${tag(newVersion)}`,
-    `Commit log: ${repositoryUrl}/compare/${tag(oldVersion)}...${tag(newVersion)}`,
-    `Report a bug: ${repositoryUrl}/issues/new?template=bug.yml`,
+    "",
+    `What's new: ${link(`${repositoryUrl}/releases/tag/${tag(newVersion)}`)}`,
+    "",
+    `Commit log: ${link(`${repositoryUrl}/compare/${tag(oldVersion)}...${tag(newVersion)}`)}`,
+    "",
+    `Report a bug: ${link(`${repositoryUrl}/issues/new?template=bug.yml`)}`,
   ];
 }

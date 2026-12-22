@@ -53,6 +53,7 @@ def run_executable(context, args):
     stub_dir = getattr(context, 'stub_dir', None)
     if stub_dir:
         env['PATH'] = stub_dir + os.pathsep + env['PATH']
+    env.update(getattr(context, 'extra_env', {}))
     context.result = subprocess.run([os.environ.get('EXECUTABLE'), *args],
                                     capture_output=True, encoding='utf-8', env=env)
 
