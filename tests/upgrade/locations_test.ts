@@ -8,7 +8,7 @@ describe("upgrade locations", () => {
     expect(config.githubRelease).toEqual({
       owner: "someone",
       repo: "fork",
-      assetPattern: "cli_{os}_{arch}.zip",
+      assetPattern: "fs-cli_{os}_{arch}.zip",
     });
     expect(config.linuxScript?.scriptUrl).toBe(
       "https://raw.githubusercontent.com/someone/fork/main/script/install.sh",

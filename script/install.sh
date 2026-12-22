@@ -16,19 +16,19 @@ case "$ARCH" in
     ;;
 esac
 
-URL="https://github.com/flowscripter/cli/releases/latest/download/cli_Linux_${ARCH_SUFFIX}.zip"
+URL="https://github.com/flowscripter/cli/releases/latest/download/fs-cli_Linux_${ARCH_SUFFIX}.zip"
 
 TMP_DIR=$(mktemp -d)
 cd "$TMP_DIR"
 
-echo "Downloading cli..."
+echo "Downloading fs-cli..."
 curl -fsSL "$URL" -o executable.zip
 unzip executable.zip
 
-chmod +x cli
-sudo mv cli /usr/local/bin/
+chmod +x fs-cli
+sudo mv fs-cli /usr/local/bin/
 
 cd -
 rm -rf "$TMP_DIR"
 
-echo "Installation complete! Run 'cli' to get started."
+echo "Installation complete! Run 'fs-cli' to get started."
