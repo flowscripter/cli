@@ -20,7 +20,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.6.1",
+    "@flowscripter/dynamic-cli-framework": "^12.8.0",
+    "@flowscripter/dynamic-cli-framework-api": "^5.4.0",
     "@flowscripter/plugin-api": "^2.2.2",
     "@flowscripter/runtime": "^1.4.0",
     "yaml": "^2.9.1"

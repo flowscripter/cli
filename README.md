@@ -40,6 +40,38 @@ You can download and extract the binary zip files from the
 [releases](https://github.com/flowscripter/cli/releases)
 page.
 
+## Upgrading
+
+Run `flowscripter upgrade` to install the latest version with the method the
+cli was installed with (Homebrew, the Linux install script, winget or a release
+download). Use `--install-method` to choose the method.
+
+When run in a terminal, the cli also offers to turn on automatic upgrades on
+startup. With them on, it installs a newer version when one is available and
+then restarts into it. Under winget, which can't replace the running
+executable, it asks you to restart instead.
+
+After an upgrade the cli prints the old and new versions, followed by links to
+the new version's release notes, the commit log between the two versions and
+the bug report form, each after a blank line:
+
+```
+flowscripter upgraded (1.3.0 -> 1.4.0)
+
+What's new: https://github.com/flowscripter/cli/releases/tag/v1.4.0
+
+Commit log: https://github.com/flowscripter/cli/compare/v1.3.0...v1.4.0
+
+Report a bug: https://github.com/flowscripter/cli/issues/new?template=bug.yml
+```
+
+In a terminal that supports hyperlinks the URLs are clickable. `--no-hyperlinks`
+prints them as plain text, as does output that isn't a terminal unless
+`FORCE_HYPERLINK=1` is set.
+
+When an upgrade skips versions, the commit log link covers all of them. Nothing
+extra is printed when the cli is already up to date or the upgrade fails.
+
 ## Configuration
 
 The configuration file is YAML and is named `.flowscripter.yaml` in your home

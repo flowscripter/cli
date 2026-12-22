@@ -49,9 +49,13 @@ def step_impl(context):
 
 
 def run_executable(context, args):
+    env = {**os.environ, 'HOME': context.home, 'USERPROFILE': context.home}
+    stub_dir = getattr(context, 'stub_dir', None)
+    if stub_dir:
+        env['PATH'] = stub_dir + os.pathsep + env['PATH']
+    env.update(getattr(context, 'extra_env', {}))
     context.result = subprocess.run([os.environ.get('EXECUTABLE'), *args],
-                                    capture_output=True, encoding='utf-8',
-                                    env={**os.environ, 'HOME': context.home, 'USERPROFILE': context.home})
+                                    capture_output=True, encoding='utf-8', env=env)
 
 
 @when('the executable is run')
@@ -97,3 +101,9 @@ def step_impl(context, message):
 def step_impl(context, message):
     output = context.result.stdout + context.result.stderr
     assert message in output, 'expected {} in output:\n{}'.format(message, output)
+
+
+@then('stdout should contain "{message}"')
+def step_impl(context, message):
+    assert message in context.result.stdout, \
+        'expected {} in stdout:\n{}'.format(message, context.result.stdout)
