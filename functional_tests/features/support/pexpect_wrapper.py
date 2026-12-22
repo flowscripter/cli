@@ -18,7 +18,7 @@ class PExpectWrapper:
         assert self.child is None
 
         self.child = PopenSpawn([self.executable, *args], encoding='utf-8',
-                                env={**os.environ, 'HOME': self.home})
+                                env={**os.environ, 'HOME': self.home, 'USERPROFILE': self.home})
 
     def expect(self, message):
         assert self.child is not None

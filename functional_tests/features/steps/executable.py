@@ -51,7 +51,7 @@ def step_impl(context):
 def run_executable(context, args):
     context.result = subprocess.run([os.environ.get('EXECUTABLE'), *args],
                                     capture_output=True, encoding='utf-8',
-                                    env={**os.environ, 'HOME': context.home})
+                                    env={**os.environ, 'HOME': context.home, 'USERPROFILE': context.home})
 
 
 @when('the executable is run')
