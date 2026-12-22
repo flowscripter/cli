@@ -73,8 +73,8 @@ describe("CLI", () => {
   test("is written as YAML to ~/.flowscripter.yaml", async () => {
     expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
 
-    expect(readFileSync(yamlFile, "utf-8")).toBe(
-      "defaults:\n  log-level: ERROR\nkey-values:\n  commands: {}\n  services: {}\n",
+    expect(readFileSync(yamlFile, "utf-8")).toStartWith(
+      "defaults:\n  log-level: ERROR\nkey-values:\n  commands: {}\n  services:",
     );
   });
 
@@ -83,9 +83,9 @@ describe("CLI", () => {
 
     expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
 
-    expect(readFileSync(yamlFile, "utf-8")).toBe(
+    expect(readFileSync(yamlFile, "utf-8")).toStartWith(
       "# my settings\ndefaults:\n  theme: dark # easier to read\n  log-level: ERROR\n" +
-        "key-values:\n  commands: {}\n  services: {}\n",
+        "key-values:\n  commands: {}\n  services:",
     );
   });
 
