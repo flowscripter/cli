@@ -7,7 +7,9 @@ from behave import given, when, then
 
 @given('a home directory file "{name}" containing')
 def step_impl(context, name):
-    with open(os.path.join(context.home, name), 'w', encoding='utf-8') as file:
+    path = os.path.join(context.home, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as file:
         file.write(context.text)
 
 

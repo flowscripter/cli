@@ -114,6 +114,22 @@ instead. Unknown keys get a warning. If the config is invalid, the cli prints
 `Invalid runtime config:` with the invalid value and exits with a non-zero
 code. When the cli exits, the runtime disposes its registered components.
 
+## Component Plugins
+
+At startup the cli loads the component plugins installed in
+`~/.flowscripter/plugins/node_modules`: npm packages whose `package.json` has a
+`flowscripter-plugin` section declaring `FLOWSCRIPTER_DATASTORE` or
+`FLOWSCRIPTER_DATA_MODEL` extensions. Each component is registered with the
+runtime under its plugin's package name, or `<package>#datastore` and
+`<package>#dataModel` when the plugin provides both, and gets its config from
+`components` above. A component that fails to load is skipped with an error
+message, and the others still load.
+
+Commands reach the component plugin manager with the service ID
+`@flowscripter/cli/component-plugin-service` (`COMPONENT_PLUGIN_SERVICE_ID`).
+Its `list()` returns each discovered component with its handle, kind and
+status.
+
 ## Development
 
 Install dependencies:
