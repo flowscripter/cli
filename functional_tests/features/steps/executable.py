@@ -7,7 +7,9 @@ from behave import given, when, then
 
 @given('a home directory file "{name}" containing')
 def step_impl(context, name):
-    with open(os.path.join(context.home, name), 'w', encoding='utf-8') as file:
+    path = os.path.join(context.home, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as file:
         file.write(context.text)
 
 
@@ -49,7 +51,7 @@ def step_impl(context):
 def run_executable(context, args):
     context.result = subprocess.run([os.environ.get('EXECUTABLE'), *args],
                                     capture_output=True, encoding='utf-8',
-                                    env={**os.environ, 'HOME': context.home})
+                                    env={**os.environ, 'HOME': context.home, 'USERPROFILE': context.home})
 
 
 @when('the executable is run')

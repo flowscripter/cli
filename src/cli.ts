@@ -4,6 +4,10 @@ import {
 } from "@flowscripter/dynamic-cli-framework";
 import { yamlFormat } from "@flowscripter/dynamic-cli-framework/yaml";
 import packageJson from "../package.json";
+import ComponentPluginServiceProvider, {
+  COMPONENT_PLUGIN_SERVICE_PRIORITY,
+  defaultPluginNodeModulesPath,
+} from "./component/ComponentPluginServiceProvider.ts";
 import hello from "./hello.ts";
 import RuntimeServiceProvider from "./runtime/RuntimeServiceProvider.ts";
 
@@ -16,7 +20,14 @@ export async function cli(): Promise<void> {
     packageJson.description,
     "flowscripter",
     packageJson.version,
-    [new RuntimeServiceProvider(60), new SyntaxHighlighterServiceProvider(40)],
+    [
+      new RuntimeServiceProvider(60),
+      new ComponentPluginServiceProvider(
+        COMPONENT_PLUGIN_SERVICE_PRIORITY,
+        defaultPluginNodeModulesPath(),
+      ),
+      new SyntaxHighlighterServiceProvider(40),
+    ],
     {
       configFileSupportEnabled: true,
       configFormat: yamlFormat,
