@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { upgradeLocations, upgradeLocationsConfig } from "../../src/upgrade/locations.ts";
+import {
+  upgradeLocations,
+  upgradeLocationsConfig,
+} from "../../src/upgrade/locations.ts";
 
 describe("upgrade locations", () => {
   test("release owner, repo and script URL come from the repository URL", () => {

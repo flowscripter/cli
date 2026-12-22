@@ -14,7 +14,9 @@ const hello: SubCommand = {
   options: [],
   positionals: [],
   execute: async (context: Context): Promise<void> => {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     await printerService.print("Hello\n");
   },
 };

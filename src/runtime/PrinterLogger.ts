@@ -1,4 +1,7 @@
-import { Level, type PrinterService } from "@flowscripter/dynamic-cli-framework";
+import {
+  Level,
+  type PrinterService,
+} from "@flowscripter/dynamic-cli-framework";
 import type { LogFields, Logger } from "@flowscripter/plugin-api";
 
 function formatFields(fields: LogFields | undefined): string {
@@ -41,7 +44,9 @@ export default class PrinterLogger implements Logger {
     if (printerService === undefined) {
       return;
     }
-    this.#pending = this.#pending.then(() => write(printerService)).catch(() => undefined);
+    this.#pending = this.#pending
+      .then(() => write(printerService))
+      .catch(() => undefined);
   }
 
   debug(message: string | (() => string), fields?: LogFields): void {
@@ -49,15 +54,21 @@ export default class PrinterLogger implements Logger {
       return;
     }
     const text = typeof message === "function" ? message() : message;
-    this.#enqueue((printerService) => printerService.debug(`${text}${formatFields(fields)}\n`));
+    this.#enqueue((printerService) =>
+      printerService.debug(`${text}${formatFields(fields)}\n`),
+    );
   }
 
   info(message: string, fields?: LogFields): void {
-    this.#enqueue((printerService) => printerService.info(`${message}${formatFields(fields)}\n`));
+    this.#enqueue((printerService) =>
+      printerService.info(`${message}${formatFields(fields)}\n`),
+    );
   }
 
   warn(message: string, fields?: LogFields): void {
-    this.#enqueue((printerService) => printerService.warn(`${message}${formatFields(fields)}\n`));
+    this.#enqueue((printerService) =>
+      printerService.warn(`${message}${formatFields(fields)}\n`),
+    );
   }
 
   error(message: string, fields?: LogFields, cause?: unknown): void {

@@ -31,7 +31,12 @@ describe("PrinterLogger", () => {
   test("fields are appended as JSON values", async () => {
     const { fake, logger } = setup();
 
-    logger.info("loaded", { handle: "x", count: 2, tags: ["a"], nested: { ok: true } });
+    logger.info("loaded", {
+      handle: "x",
+      count: 2,
+      tags: ["a"],
+      nested: { ok: true },
+    });
     await logger.flush();
 
     expect(fake.calls).toEqual([
@@ -82,7 +87,8 @@ describe("PrinterLogger", () => {
     const cause = new Proxy(
       {},
       {
-        get: (_target, key) => (key === Symbol.toPrimitive ? () => "fallback" : undefined),
+        get: (_target, key) =>
+          key === Symbol.toPrimitive ? () => "fallback" : undefined,
         getPrototypeOf: () => {
           throw new Error("no inspect");
         },
