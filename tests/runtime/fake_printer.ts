@@ -1,4 +1,7 @@
-import { Level, type PrinterService } from "@flowscripter/dynamic-cli-framework";
+import {
+  Level,
+  type PrinterService,
+} from "@flowscripter/dynamic-cli-framework";
 
 export interface FakePrinter {
   readonly printerService: PrinterService;

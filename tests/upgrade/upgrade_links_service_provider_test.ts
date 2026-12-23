@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { type Context, PRINTER_SERVICE_ID } from "@flowscripter/dynamic-cli-framework";
+import {
+  type Context,
+  PRINTER_SERVICE_ID,
+} from "@flowscripter/dynamic-cli-framework";
 import UpgradeLinksServiceProvider from "../../src/upgrade/UpgradeLinksServiceProvider.ts";
 import { upgradeMessageLines } from "../../src/upgrade/links.ts";
 
@@ -12,14 +15,17 @@ function contextWithPrinter(hyperlinksEnabled: boolean): Context {
         : `${text}: ${url}`,
   };
   return {
-    getServiceById: (id: string) => (id === PRINTER_SERVICE_ID ? printerService : undefined),
+    getServiceById: (id: string) =>
+      id === PRINTER_SERVICE_ID ? printerService : undefined,
   } as unknown as Context;
 }
 
 describe("UpgradeLinksServiceProvider", () => {
   test("provides no service object or commands", async () => {
     const provider = new UpgradeLinksServiceProvider(70);
-    expect(await provider.getServiceInfo({} as never)).toEqual({ commands: [] });
+    expect(await provider.getServiceInfo({} as never)).toEqual({
+      commands: [],
+    });
   });
 
   test("lines are plain before the service is initialised", () => {

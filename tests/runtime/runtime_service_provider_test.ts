@@ -27,16 +27,24 @@ const cliConfig: CLIConfig = { name: "test", version: "1.0.0" };
 async function init(
   stored: unknown,
   level = Level.INFO,
-): Promise<{ runtime: Runtime; fake: FakePrinter; tasks: ShutdownTask[]; error?: Error }> {
+): Promise<{
+  runtime: Runtime;
+  fake: FakePrinter;
+  tasks: ShutdownTask[];
+  error?: Error;
+}> {
   const fake = createFakePrinter(level);
   const tasks: ShutdownTask[] = [];
   const services: Record<string, unknown> = {
     [PRINTER_SERVICE_ID]: fake.printerService,
     [KEY_VALUE_SERVICE_ID]: {
-      has: (key: string) => Promise.resolve(key === RUNTIME_CONFIG_KEY && stored !== undefined),
+      has: (key: string) =>
+        Promise.resolve(key === RUNTIME_CONFIG_KEY && stored !== undefined),
       get: () => Promise.resolve(stored),
     },
-    [SHUTDOWN_SERVICE_ID]: { registerTask: (task: ShutdownTask) => tasks.push(task) },
+    [SHUTDOWN_SERVICE_ID]: {
+      registerTask: (task: ShutdownTask) => tasks.push(task),
+    },
   };
   const context = {
     getServiceById: (id: string) => services[id],
@@ -64,12 +72,17 @@ describe("RuntimeServiceProvider", () => {
   });
 
   test("the stored config reaches getComponentConfig for a registered component", async () => {
-    const { runtime, error } = await init({ components: { store: { path: "/data", size: 3 } } });
+    const { runtime, error } = await init({
+      components: { store: { path: "/data", size: 3 } },
+    });
 
     runtime.registerComponent("store", { config: {} }, "datastore");
 
     expect(error).toBeUndefined();
-    expect(runtime.getComponentConfig("store")).toEqual({ path: "/data", size: 3 });
+    expect(runtime.getComponentConfig("store")).toEqual({
+      path: "/data",
+      size: 3,
+    });
   });
 
   test("starts with no components when nothing is stored", async () => {
@@ -97,11 +110,14 @@ describe("RuntimeServiceProvider", () => {
     [Level.INFO, "info"],
     [Level.WARN, "warn"],
     [Level.ERROR, "error"],
-  ])("printer level %p sets the runtime log level %p", async (level, logLevel) => {
-    const { runtime } = await init({}, level);
+  ])(
+    "printer level %p sets the runtime log level %p",
+    async (level, logLevel) => {
+      const { runtime } = await init({}, level);
 
-    expect(runtime.getConfig().logLevel).toBe(logLevel as "debug");
-  });
+      expect(runtime.getConfig().logLevel).toBe(logLevel as "debug");
+    },
+  );
 
   test("runtime log messages below the cli level are not printed", async () => {
     const { runtime, fake } = await init({}, Level.WARN);
@@ -122,7 +138,10 @@ describe("RuntimeServiceProvider", () => {
 
   test.each([
     [{ components: "not an object" }, "'components' must be a plain object"],
-    [{ components: { store: { size: Number.POSITIVE_INFINITY } } }, "components.store.size"],
+    [
+      { components: { store: { size: Number.POSITIVE_INFINITY } } },
+      "components.store.size",
+    ],
     ["not an object", "must be a plain object"],
   ])("an invalid config %p throws naming the value", async (stored, named) => {
     const { runtime, tasks, error } = await init(stored);
@@ -144,12 +163,17 @@ describe("RuntimeServiceProvider", () => {
     );
     runtime.registerComponent(
       "b",
-      { config: {}, dispose: () => Promise.resolve().then(() => void disposed.push("b")) },
+      {
+        config: {},
+        dispose: () => Promise.resolve().then(() => void disposed.push("b")),
+      },
       "dataModel",
     );
     runtime.output.write("result");
 
-    expect(tasks.map(({ id, priority }) => [id, priority])).toEqual([["runtime-dispose", 10]]);
+    expect(tasks.map(({ id, priority }) => [id, priority])).toEqual([
+      ["runtime-dispose", 10],
+    ]);
     await tasks[0]!.run();
 
     expect(disposed).toEqual(["b", "a"]);
@@ -182,7 +206,9 @@ describe("Runtime service in the cli", () => {
     let stderr = "";
     let exitCode: number | undefined;
     const decode = (chunk: unknown) =>
-      typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk as Uint8Array);
+      typeof chunk === "string"
+        ? chunk
+        : new TextDecoder().decode(chunk as Uint8Array);
     const out = spyOn(process.stdout, "write").mockImplementation((chunk) => {
       stdout += decode(chunk);
       return true;

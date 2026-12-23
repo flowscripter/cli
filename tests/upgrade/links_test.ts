@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { repositoryUrl, toRepositoryUrl, upgradeMessageLines } from "../../src/upgrade/links.ts";
+import {
+  repositoryUrl,
+  toRepositoryUrl,
+  upgradeMessageLines,
+} from "../../src/upgrade/links.ts";
 
 describe("upgrade links", () => {
   test("repositoryUrl comes from the package.json repository URL", () => {
@@ -32,7 +36,9 @@ describe("upgrade links", () => {
   });
 
   test("versions with a leading v are not prefixed again", () => {
-    expect(upgradeMessageLines("v1.3.0", "v1.4.0")).toEqual(upgradeMessageLines("1.3.0", "1.4.0"));
+    expect(upgradeMessageLines("v1.3.0", "v1.4.0")).toEqual(
+      upgradeMessageLines("1.3.0", "1.4.0"),
+    );
   });
 
   test("a blank line comes before each link line", () => {
@@ -43,7 +49,9 @@ describe("upgrade links", () => {
   });
 
   test("without a hyperlink function each link line holds one plain URL", () => {
-    for (const line of upgradeMessageLines("1.3.0", "1.4.0").filter((line) => line !== "")) {
+    for (const line of upgradeMessageLines("1.3.0", "1.4.0").filter(
+      (line) => line !== "",
+    )) {
       expect(line).not.toContain("\u001b");
       expect(line.match(/https:\/\/\S+/g)).toHaveLength(1);
       expect(line.endsWith(line.match(/https:\/\/\S+/)![0])).toBe(true);

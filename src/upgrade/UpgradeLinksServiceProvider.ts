@@ -11,7 +11,8 @@ import { upgradeMessageLines } from "./links.ts";
 /**
  * The ID of the upgrade links service provider. It provides no service object.
  */
-export const UPGRADE_LINKS_SERVICE_ID = "@flowscripter/cli/upgrade-links-service";
+export const UPGRADE_LINKS_SERVICE_ID =
+  "@flowscripter/cli/upgrade-links-service";
 
 /**
  * Holds the {@link PrinterService} so the upgrade links can be printed as hyperlinks. Pass its
@@ -32,7 +33,9 @@ export default class UpgradeLinksServiceProvider implements ServiceProvider {
   }
 
   public initService(context: Context): Promise<void> {
-    this.#printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    this.#printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     return Promise.resolve();
   }
 
@@ -48,6 +51,8 @@ export default class UpgradeLinksServiceProvider implements ServiceProvider {
     upgradeMessageLines(oldVersion, newVersion, (text, url) =>
       // With hyperlinks disabled the printer service's hyperlink returns `text: url`, so keep the
       // plain text instead.
-      this.#printerService?.hyperlinksEnabled ? this.#printerService.hyperlink(text, url) : text,
+      this.#printerService?.hyperlinksEnabled
+        ? this.#printerService.hyperlink(text, url)
+        : text,
     );
 }
