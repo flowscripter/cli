@@ -4,7 +4,11 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import type { CLIConfig, Context } from "@flowscripter/dynamic-cli-framework";
 import { PLUGIN_SERVICE_PRIORITY } from "@flowscripter/dynamic-cli-framework";
-import { createRuntime, type ComponentPluginManager, type Runtime } from "@flowscripter/runtime";
+import {
+  createRuntime,
+  type ComponentPluginManager,
+  type Runtime,
+} from "@flowscripter/runtime";
 import ComponentPluginServiceProvider, {
   COMPONENT_PLUGIN_SERVICE_ID,
   COMPONENT_PLUGIN_SERVICE_PRIORITY,
@@ -41,7 +45,10 @@ async function writePlugin(
   );
 }
 
-function datastore(name: string, create = "async (context, config) => ({ config })"): string {
+function datastore(
+  name: string,
+  create = "async (context, config) => ({ config })",
+): string {
   return `{
     extensionPoint: "FLOWSCRIPTER_DATASTORE",
     extensionData: new Map([["componentName", "${name}"], ["componentVersion", "1.0.0"]]),
@@ -51,24 +58,31 @@ function datastore(name: string, create = "async (context, config) => ({ config 
 
 async function init(): Promise<ComponentPluginManager> {
   const context = {
-    getServiceById: (id: string) => (id === RUNTIME_SERVICE_ID ? runtime : undefined),
+    getServiceById: (id: string) =>
+      id === RUNTIME_SERVICE_ID ? runtime : undefined,
     doesServiceExist: (id: string) => id === RUNTIME_SERVICE_ID,
   } as unknown as Context;
   const provider = new ComponentPluginServiceProvider(
     COMPONENT_PLUGIN_SERVICE_PRIORITY,
     nodeModulesPath,
   );
-  const service = (await provider.getServiceInfo(cliConfig)).service as ComponentPluginManager;
+  const service = (await provider.getServiceInfo(cliConfig))
+    .service as ComponentPluginManager;
   await provider.initService(context);
   return service;
 }
 
 function datastoreHandles(): string[] {
-  return Array.from(runtime.context.registry.getAllDatastores(), ([handle]) => handle);
+  return Array.from(
+    runtime.context.registry.getAllDatastores(),
+    ([handle]) => handle,
+  );
 }
 
 beforeEach(async () => {
-  nodeModulesPath = await mkdtemp(path.join(os.tmpdir(), "cli-component-plugins-"));
+  nodeModulesPath = await mkdtemp(
+    path.join(os.tmpdir(), "cli-component-plugins-"),
+  );
   errors = [];
   runtime = createRuntime({
     logger: {
@@ -93,7 +107,9 @@ describe("ComponentPluginServiceProvider", () => {
       nodeModulesPath,
     );
 
-    expect(provider.serviceId).toBe("@flowscripter/cli/component-plugin-service");
+    expect(provider.serviceId).toBe(
+      "@flowscripter/cli/component-plugin-service",
+    );
     expect(COMPONENT_PLUGIN_SERVICE_ID).toBe(provider.serviceId);
     expect(provider.servicePriority).toBe(49);
     expect(COMPONENT_PLUGIN_SERVICE_PRIORITY).toBe(PLUGIN_SERVICE_PRIORITY - 1);
@@ -106,7 +122,11 @@ describe("ComponentPluginServiceProvider", () => {
   });
 
   test("a component plugin in the install folder is registered with the runtime", async () => {
-    await writePlugin("@test/store", ["FLOWSCRIPTER_DATASTORE"], datastore("Test Store"));
+    await writePlugin(
+      "@test/store",
+      ["FLOWSCRIPTER_DATASTORE"],
+      datastore("Test Store"),
+    );
 
     const service = await init();
 
@@ -142,13 +162,19 @@ describe("ComponentPluginServiceProvider", () => {
       ["FLOWSCRIPTER_DATASTORE"],
       datastore("Broken", 'async () => { throw new Error("boom"); }'),
     );
-    await writePlugin("@test/good", ["FLOWSCRIPTER_DATASTORE"], datastore("Good"));
+    await writePlugin(
+      "@test/good",
+      ["FLOWSCRIPTER_DATASTORE"],
+      datastore("Good"),
+    );
 
     const service = await init();
 
     expect(datastoreHandles()).toContain("@test/good");
     expect(datastoreHandles()).not.toContain("@test/broken");
-    expect(service.list().find((info) => info.handle === "@test/broken")).toMatchObject({
+    expect(
+      service.list().find((info) => info.handle === "@test/broken"),
+    ).toMatchObject({
       status: "skipped",
       reason: "boom",
     });
@@ -178,7 +204,8 @@ describe("ComponentPluginServiceProvider", () => {
       COMPONENT_PLUGIN_SERVICE_PRIORITY,
       nodeModulesPath,
     );
-    const service = (await provider.getServiceInfo(cliConfig)).service as ComponentPluginManager;
+    const service = (await provider.getServiceInfo(cliConfig))
+      .service as ComponentPluginManager;
 
     expect(service.list()).toEqual([]);
     await expect(service.load()).rejects.toThrow("not initialised");

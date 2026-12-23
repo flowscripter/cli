@@ -7,7 +7,11 @@ import {
   type ServiceInfo,
   type ServiceProvider,
 } from "@flowscripter/dynamic-cli-framework";
-import type { ComponentInfo, ComponentPluginManager, Runtime } from "@flowscripter/runtime";
+import type {
+  ComponentInfo,
+  ComponentPluginManager,
+  Runtime,
+} from "@flowscripter/runtime";
 import { createNpmComponentPluginManager } from "@flowscripter/runtime/npm";
 import { RUNTIME_SERVICE_ID } from "../runtime/RuntimeServiceProvider.ts";
 
@@ -15,7 +19,8 @@ import { RUNTIME_SERVICE_ID } from "../runtime/RuntimeServiceProvider.ts";
  * The ID of the component plugin service. `context.getServiceById(COMPONENT_PLUGIN_SERVICE_ID)`
  * returns the {@link ComponentPluginManager} that loaded the installed component plugins.
  */
-export const COMPONENT_PLUGIN_SERVICE_ID = "@flowscripter/cli/component-plugin-service";
+export const COMPONENT_PLUGIN_SERVICE_ID =
+  "@flowscripter/cli/component-plugin-service";
 
 /**
  * Below the framework's plugin service (50), so the origin snapshot at 51 sees only core
@@ -41,7 +46,9 @@ export default class ComponentPluginServiceProvider implements ServiceProvider {
   readonly #service: ComponentPluginManager = {
     load: () => {
       if (this.#manager === undefined) {
-        return Promise.reject(new Error("The component plugin service is not initialised"));
+        return Promise.reject(
+          new Error("The component plugin service is not initialised"),
+        );
       }
       return this.#manager.load();
     },

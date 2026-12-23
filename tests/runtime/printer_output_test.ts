@@ -23,7 +23,11 @@ describe("PrinterOutput", () => {
   test("structured values are printed as JSON indented by two spaces", async () => {
     const { fake, output } = setup();
 
-    output.write({ name: "x", items: [1, "a"], nested: { ok: true, none: null } });
+    output.write({
+      name: "x",
+      items: [1, "a"],
+      nested: { ok: true, none: null },
+    });
     output.write([1, 2]);
     output.write(42);
     output.write(false);

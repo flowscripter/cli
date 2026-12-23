@@ -25,7 +25,10 @@ export default class PrinterOutput implements Output {
     if (printerService === undefined) {
       return;
     }
-    const text = typeof value === "string" ? value : `${JSON.stringify(value, null, 2)}\n`;
-    this.#pending = this.#pending.then(() => printerService.print(text)).catch(() => undefined);
+    const text =
+      typeof value === "string" ? value : `${JSON.stringify(value, null, 2)}\n`;
+    this.#pending = this.#pending
+      .then(() => printerService.print(text))
+      .catch(() => undefined);
   }
 }

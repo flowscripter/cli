@@ -1,5 +1,8 @@
 import type { BaseCLIFeatureOptions } from "@flowscripter/dynamic-cli-framework";
-import { SupportedArch, SupportedOs } from "@flowscripter/dynamic-cli-framework-api";
+import {
+  SupportedArch,
+  SupportedOs,
+} from "@flowscripter/dynamic-cli-framework-api";
 import { repositoryUrl } from "./links.ts";
 
 /**
@@ -8,7 +11,10 @@ import { repositoryUrl } from "./links.ts";
 export function upgradeLocations(
   url: string,
 ): NonNullable<BaseCLIFeatureOptions["upgradeLocationsConfig"]> {
-  const [owner, repo] = new URL(url).pathname.split("/").filter(Boolean) as [string, string];
+  const [owner, repo] = new URL(url).pathname.split("/").filter(Boolean) as [
+    string,
+    string,
+  ];
   return {
     supportedPlatforms: [
       { os: SupportedOs.LINUX, arch: SupportedArch.X64 },

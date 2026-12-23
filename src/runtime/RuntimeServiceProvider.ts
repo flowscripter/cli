@@ -12,7 +12,11 @@ import {
   type ShutdownService,
 } from "@flowscripter/dynamic-cli-framework";
 import type { LogLevel } from "@flowscripter/plugin-api";
-import { createRuntime, type Runtime, type RuntimeConfig } from "@flowscripter/runtime";
+import {
+  createRuntime,
+  type Runtime,
+  type RuntimeConfig,
+} from "@flowscripter/runtime";
 import PrinterLogger from "./PrinterLogger.ts";
 import PrinterOutput from "./PrinterOutput.ts";
 
@@ -59,7 +63,10 @@ export default class RuntimeServiceProvider implements ServiceProvider {
    * @param servicePriority must be lower than the printer and key-value services' priorities.
    */
   public constructor(readonly servicePriority: number) {
-    this.#runtime = createRuntime({ logger: this.#logger, output: this.#output });
+    this.#runtime = createRuntime({
+      logger: this.#logger,
+      output: this.#output,
+    });
   }
 
   public getServiceInfo(_cliConfig: CLIConfig): Promise<ServiceInfo> {
@@ -67,13 +74,17 @@ export default class RuntimeServiceProvider implements ServiceProvider {
   }
 
   public async initService(context: Context): Promise<void> {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     this.#logger.bind(printerService);
     this.#output.bind(printerService);
 
     let stored: unknown = {};
     if (context.doesServiceExist(KEY_VALUE_SERVICE_ID)) {
-      const keyValueService = context.getServiceById(KEY_VALUE_SERVICE_ID) as KeyValueService;
+      const keyValueService = context.getServiceById(
+        KEY_VALUE_SERVICE_ID,
+      ) as KeyValueService;
       if (await keyValueService.has(RUNTIME_CONFIG_KEY)) {
         stored = await keyValueService.get(RUNTIME_CONFIG_KEY);
       }
@@ -92,13 +103,17 @@ export default class RuntimeServiceProvider implements ServiceProvider {
       this.#runtime.updateConfig(config as RuntimeConfig);
     } catch (error) {
       if (error instanceof TypeError) {
-        throw new Error(`Invalid runtime config: ${error.message}`, { cause: error });
+        throw new Error(`Invalid runtime config: ${error.message}`, {
+          cause: error,
+        });
       }
       throw error;
     }
 
     if (context.doesServiceExist(SHUTDOWN_SERVICE_ID)) {
-      (context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService).registerTask({
+      (
+        context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService
+      ).registerTask({
         id: "runtime-dispose",
         priority: RUNTIME_DISPOSE_SHUTDOWN_TASK_PRIORITY,
         run: async () => {

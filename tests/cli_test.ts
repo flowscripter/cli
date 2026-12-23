@@ -1,4 +1,10 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import process from "node:process";
@@ -43,10 +49,13 @@ describe("CLI", () => {
     return exitCode;
   }
 
-  async function runWithOutput(...args: string[]): Promise<[number | undefined, string]> {
+  async function runWithOutput(
+    ...args: string[]
+  ): Promise<[number | undefined, string]> {
     let output = "";
     const write = spyOn(process.stdout, "write").mockImplementation((chunk) => {
-      output += typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk);
+      output +=
+        typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk);
       return true;
     });
     try {
@@ -71,7 +80,9 @@ describe("CLI", () => {
   });
 
   test("is written as YAML to ~/.flowscripter.yaml", async () => {
-    expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
+    expect(
+      await run("config:set", "--command", "log-level", "--value", "ERROR"),
+    ).toBe(0);
 
     expect(readFileSync(yamlFile, "utf-8")).toStartWith(
       "defaults:\n  log-level: ERROR\nkey-values:\n  commands: {}\n  services:",
@@ -79,9 +90,14 @@ describe("CLI", () => {
   });
 
   test("keeps existing YAML values and comments when updated", async () => {
-    writeFileSync(yamlFile, "# my settings\ndefaults:\n  theme: dark # easier to read\n");
+    writeFileSync(
+      yamlFile,
+      "# my settings\ndefaults:\n  theme: dark # easier to read\n",
+    );
 
-    expect(await run("config:set", "--command", "log-level", "--value", "ERROR")).toBe(0);
+    expect(
+      await run("config:set", "--command", "log-level", "--value", "ERROR"),
+    ).toBe(0);
 
     expect(readFileSync(yamlFile, "utf-8")).toStartWith(
       "# my settings\ndefaults:\n  theme: dark # easier to read\n  log-level: ERROR\n" +
