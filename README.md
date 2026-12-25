@@ -18,7 +18,7 @@ is included.
 
 Via [Homebrew](https://brew.sh/):
 
-`brew install flowscripter/tap/cli`
+`brew install flowscripter/tap/fs-cli`
 
 #### Linux
 
@@ -30,7 +30,7 @@ In a terminal:
 
 Via [Winget](https://github.com/microsoft/winget-cli):
 
-`winget install Flowscripter.cli`
+`winget install Flowscripter.fs-cli`
 
 Windows arm64 and x64 builds are supported.
 
@@ -42,7 +42,7 @@ page.
 
 ## Upgrading
 
-Run `flowscripter upgrade` to install the latest version with the method the
+Run `fs-cli upgrade` to install the latest version with the method the
 cli was installed with (Homebrew, the Linux install script, winget or a release
 download). Use `--install-method` to choose the method.
 
@@ -178,7 +178,7 @@ Run:
 
 Compile binary:
 
-`bun build index.ts --compile --outfile /tmp/cli`
+`bun build index.ts --compile --outfile /tmp/fs-cli`
 
 Format:
 

@@ -15,4 +15,4 @@ jobs:
     uses: flowscripter/.github/.github/workflows/release-bun-executable.yml@v1
     secrets: inherit
     with:
-      executable-name: "cli"
+      executable-name: "fs-cli"

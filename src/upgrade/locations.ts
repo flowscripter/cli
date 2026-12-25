@@ -23,12 +23,12 @@ export function upgradeLocations(
       { os: SupportedOs.WINDOWS, arch: SupportedArch.X64 },
       { os: SupportedOs.WINDOWS, arch: SupportedArch.ARM64 },
     ],
-    githubRelease: { owner, repo, assetPattern: "cli_{os}_{arch}.zip" },
+    githubRelease: { owner, repo, assetPattern: "fs-cli_{os}_{arch}.zip" },
     linuxScript: {
       scriptUrl: `https://raw.githubusercontent.com/${owner}/${repo}/main/script/install.sh`,
     },
-    homebrew: { tap: "flowscripter/tap", formula: "cli" },
-    winget: { packageId: "Flowscripter.cli" },
+    homebrew: { tap: "flowscripter/tap", formula: "fs-cli" },
+    winget: { packageId: "Flowscripter.fs-cli" },
   };
 }
 

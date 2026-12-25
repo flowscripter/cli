@@ -4,7 +4,7 @@
 
 Ensure the executable is built:
 
-    bun build ../index.ts --compile --outfile /tmp/cli
+    bun build ../index.ts --compile --outfile /tmp/fs-cli
 
 Install requirements:
 
@@ -14,7 +14,7 @@ Install requirements:
 
 Run the functional tests:
 
-    export EXECUTABLE=/tmp/cli
+    export EXECUTABLE=/tmp/fs-cli
     behave
 
 To run with logging output from the test steps (this is the best set of
