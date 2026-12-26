@@ -1,6 +1,6 @@
 {
   "name": "@flowscripter/cli",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Flowscripter command line interface",
   "keywords": [
     "bun",
